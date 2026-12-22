@@ -1,45 +1,368 @@
-<!doctype html>
-<html lang="ta">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>20 Animals Color Guide — Vicky</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 Animals Sketchbook — Color Reference Guide</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f7f9fc; color: #111; }
-    h1 { font-size: 20px; margin: 0 0 6px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    .card { background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.08); text-align: center; }
-    .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; cursor: pointer; }
-    .name { margin-top: 6px; font-size: 13px; font-weight: 600; }
-    dialog { border: none; border-radius: 12px; padding: 12px; max-width: 92vw; }
-    dialog img { max-width: 100%; max-height: 75vh; display: block; border-radius: 8px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #e0f4ff 0%, #fffdf5 100%);
+      color: #222;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff6b6b, #ffa94d, #4dabf7);
+      color: #fff;
+      text-align: center;
+      padding: 24px 16px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    header p {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.96;
+    }
+
+    .controls {
+      max-width: 1100px;
+      margin: 18px auto 10px;
+      padding: 0 14px;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid #cbe6ff;
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    #searchInput:focus {
+      border-color: #339af0;
+    }
+
+    .tip {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #555;
+      margin: 8px 14px 14px;
+    }
+
+    .gallery {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 2px solid #f1f3f5;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      background: #339af0;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      text-align: center;
+      letter-spacing: 0.6px;
+    }
+
+    .img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-footer {
+      padding: 10px 8px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .card-footer .en {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #212529;
+    }
+
+    .card-footer .ta {
+      font-size: 0.88rem;
+      color: #495057;
+      margin-top: 2px;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: #ff6b6b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .lightbox-nav {
+      margin-top: 14px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .nav-btn {
+      background: #fff;
+      color: #222;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: #666;
+      padding: 0 14px;
+    }
   </style>
 </head>
 <body>
-  <h1>20 Animals Color Guide • 20 விலங்குகள்</h1>
-  <div class="grid" id="gallery"></div>
 
-  <dialog id="viewer" onclick="this.close()">
-    <img id="viewerImg" alt="" />
-  </dialog>
+  <header>
+    <h1>20 ANIMALS SKETCHBOOK</h1>
+    <p>Color Reference Guide &bull; 20 வண்ண வழிகாட்டி படங்கள்</p>
+  </header>
+
+  <div class="controls">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search by animal name or page number (e.g., Tiger, 3, புலி)..."
+    />
+  </div>
+
+  <p class="tip">Tap any image to view full screen / படத்தைத் தொட்டு பெரிதாகப் பார்க்கவும்</p>
+
+  <main class="gallery" id="gallery"></main>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <div class="lightbox-title" id="lightboxTitle"></div>
+      <button class="close-btn" id="closeBtn">Close ✕</button>
+    </div>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <div class="lightbox-nav">
+      <button class="nav-btn" id="prevBtn">◀ Prev</button>
+      <button class="nav-btn" id="nextBtn">Next ▶</button>
+    </div>
+  </div>
+
+  <footer>
+    20 Animals Sketchbook &bull; Scan &amp; Color Reference Guide
+  </footer>
 
   <script>
-    const items = [
-      { file: "IMG_20261222_140001.jpg", label: "1. Animal 1" },
-      { file: "IMG_20261222_140002.jpg", label: "2. Animal 2" },
-      { file: "IMG_20261222_140003.jpg", label: "3. Animal 3" }
+    const animals = [
+      { page: 1,  en: "Lion",      ta: "சிங்கம்",        img: "animal-20-1.jpg" },
+      { page: 2,  en: "Elephant",  ta: "யானை",           img: "animal-20-2.jpg" },
+      { page: 3,  en: "Tiger",     ta: "புலி",           img: "animal-20-3.jpg" },
+      { page: 4,  en: "Giraffe",   ta: "ஒட்டகச்சிவிங்கி", img: "animal-20-4.jpg" },
+      { page: 5,  en: "Panda",     ta: "பாண்டா",         img: "animal-20-5.jpg" },
+      { page: 6,  en: "Zebra",     ta: "வரிக்குதிரை",    img: "animal-20-6.jpg" },
+      { page: 7,  en: "Monkey",    ta: "குரங்கு",        img: "animal-20-7.jpg" },
+      { page: 8,  en: "Rabbit",    ta: "முயல்",          img: "animal-20-8.jpg" },
+      { page: 9,  en: "Dog",       ta: "நாய்",           img: "animal-20-9.jpg" },
+      { page: 10, en: "Cat",       ta: "பூனை",           img: "animal-20-10.jpg" },
+      { page: 11, en: "Bear",      ta: "கரடி",           img: "animal-20-11.jpg" },
+      { page: 12, en: "Deer",      ta: "மான்",           img: "animal-20-12.jpg" },
+      { page: 13, en: "Fox",       ta: "நரி",            img: "animal-20-13.jpg" },
+      { page: 14, en: "Horse",     ta: "குதிரை",         img: "animal-20-14.jpg" },
+      { page: 15, en: "Cow",       ta: "பசு",            img: "animal-20-15.jpg" },
+      { page: 16, en: "Sheep",     ta: "செம்மறி ஆடு",    img: "animal-20-16.jpg" },
+      { page: 17, en: "Camel",     ta: "ஒட்டகம்",        img: "animal-20-17.jpg" },
+      { page: 18, en: "Kangaroo",  ta: "கங்காரு",        img: "animal-20-18.jpg" },
+      { page: 19, en: "Wolf",      ta: "ஓநாய்",          img: "animal-20-19.jpg" },
+      { page: 20, en: "Squirrel",  ta: "அணில்",          img: "animal-20-20.jpg" }
     ];
-    const grid = document.getElementById("gallery");
-    items.forEach(({ file, label }) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `<img src="${file}" alt="${label}" loading="lazy"><div class="name">${label}</div>`;
-      card.querySelector("img").onclick = () => {
-        document.getElementById("viewerImg").src = file;
-        document.getElementById("viewer").showModal();
-      };
-      grid.appendChild(card);
+
+    const gallery = document.getElementById("gallery");
+    const searchInput = document.getElementById("searchInput");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const closeBtn = document.getElementById("closeBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+
+    function renderGallery(list) {
+      gallery.innerHTML = "";
+      list.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">PAGE ${item.page}</div>
+          <div class="img-wrap">
+            <img src="${item.img}" alt="Page ${item.page} - ${item.en}" loading="lazy" />
+          </div>
+          <div class="card-footer">
+            <div class="en">${item.en}</div>
+            <div class="ta">${item.ta}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openLightbox(item.page - 1));
+        gallery.appendChild(card);
+      });
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const item = animals[currentIndex];
+      lightboxImg.src = item.img;
+      lightboxImg.alt = `Page ${item.page} - ${item.en}`;
+      lightboxTitle.textContent = `Page ${item.page} — ${item.en} / ${item.ta}`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === animals.length - 1;
+      lightbox.classList.add("open");
+    }
+
+    closeBtn.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
     });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) openLightbox(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < animals.length - 1) openLightbox(currentIndex + 1);
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtered = animals.filter(
+        (a) =>
+          a.en.toLowerCase().includes(q) ||
+          a.ta.includes(q) ||
+          String(a.page) === q ||
+          `page ${a.page}`.includes(q)
+      );
+      renderGallery(filtered);
+    });
+
+    renderGallery(animals);
   </script>
 </body>
 </html>
