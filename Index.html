@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>20 Animals Color Guide — Vicky</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f7f9fc; color: #111; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p.sub { margin: 0 0 16px; color: #444; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .card { background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.08); text-align: center; }
+    .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; cursor: pointer; }
+    .name { margin-top: 6px; font-size: 13px; font-weight: 600; }
+    dialog { border: none; border-radius: 12px; padding: 12px; max-width: 92vw; }
+    dialog img { max-width: 100%; max-height: 75vh; display: block; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>20 Animals Color Guide • 20 விலங்குகள்</h1>
+  <p class="sub">எந்தப் படத்தையும் தொட்டால் பெரிதாகத் தெரியும். (Tap any animal to zoom)</p>
+  <div class="grid" id="gallery"></div>
+
+  <dialog id="viewer" onclick="this.close()">
+    <img id="viewerImg" alt="" />
+  </dialog>
+
+  <script>
+    const animals = [
+      ["Lion", "சிங்கம்"], ["Elephant", "யானை"], ["Tiger", "புலி"], ["Giraffe", "ஒட்டகச்சிவிங்கி"],
+      ["Panda", "பாண்டா"], ["Zebra", "வரிக்குதிரை"], ["Monkey", "குரங்கு"], ["Rabbit", "முயல்"],
+      ["Dog", "நாய்"], ["Cat", "பூனை"], ["Bear", "கரடி"], ["Deer", "மான்"],
+      ["Fox", "நரி"], ["Horse", "குதிரை"], ["Cow", "மாடு"], ["Sheep", "செம்மறி ஆடு"],
+      ["Camel", "ஒட்டகம்"], ["Kangaroo", "கங்காரு"], ["Wolf", "ஓநாய்"], ["Squirrel", "அணில்"]
+    ];
+    const grid = document.getElementById("gallery");
+    animals.forEach(([en, ta], i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const src = `${num}.jpg`;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<img src="${src}" alt="${en}" loading="lazy"><div class="name">${i + 1}. ${en} / ${ta}</div>`;
+      card.querySelector("img").onclick = () => {
+        document.getElementById("viewerImg").src = src;
+        document.getElementById("viewer").showModal();
+      };
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
